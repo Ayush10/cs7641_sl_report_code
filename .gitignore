@@ -81,9 +81,15 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# Large data files (uncomment if you want to exclude)
-# *.csv
-# *.json
+# Large data files - exclude files that exceed GitHub's 100MB limit
+data/US_Accidents_1M_sample.csv
+data/US_Accidents_March23.csv
+*.csv
+!results/**/*.csv
+# Keep JSON config files but exclude large data files
+*.json
+!results/**/*.json
+!configs/**/*.json
 
 # Zip files (keep results but exclude other zip files)
 *.zip
