@@ -1,0 +1,44 @@
+# Global configuration for datasets and defaults
+dataset_paths:
+  hotel: /mnt/data/hotel_bookings.csv
+  us_accidents: /mnt/data/US_Accidents_1M_sample.csv
+
+# Compute modes influence sampling caps for the large dataset and grid sizes
+modes:
+  ultra_fast:
+    us_accidents:
+      svm_linear_train_rows: 25000
+      dt_train_rows: 25000
+      knn_train_rows: 10000
+      knn_test_rows: 5000
+      rbf_svm_train_rows: 15000
+      nn_train_rows: 30000
+  fast:
+    us_accidents:
+      svm_linear_train_rows: 300000
+      dt_train_rows: 300000
+      knn_train_rows: 150000
+      knn_test_rows: 20000
+      rbf_svm_train_rows: 80000
+      nn_train_rows: 400000
+  standard:
+    us_accidents:
+      svm_linear_train_rows: 1000000
+      dt_train_rows: 1000000
+      knn_train_rows: 250000
+      knn_test_rows: 25000
+      rbf_svm_train_rows: 100000
+      nn_train_rows: 800000
+  ultra:
+    us_accidents:
+      svm_linear_train_rows: 1800000
+      dt_train_rows: 1800000
+      knn_train_rows: 250000
+      knn_test_rows: 25000
+      rbf_svm_train_rows: 120000
+      nn_train_rows: 3000000
+
+random_seed: 42
+encoding: frequency # frequency or target
+test_size: 0.2
+val_size: 0.2 # within-train validation split for curves and model selection
